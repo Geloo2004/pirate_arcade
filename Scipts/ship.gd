@@ -2,6 +2,10 @@ extends Node2D
 
 class_name Ship
 
+signal ship_destroyed(ship_type: bool)
+
+signal ship_created(ship_type: bool)
+
 var movement_direction : Vector2 # can be rotated but must always have the same length = 1
 @export var angular_velocity : float = 40
 @export var base_velocity : float = 250
@@ -10,24 +14,34 @@ var movement_direction : Vector2 # can be rotated but must always have the same 
 @export var next_position_line: Line2D
 @export var target_direction_line: Line2D
 @export var fire_directions_line: Line2D
-var target_direction: Vector2
 # cache next position to avoid recaulculation
 var next_position: Vector2
-var circle_radius: float
 @export var firing_directions: Array[Vector2]
 @export var repulsion_strength: float = 8
 var clear_walked_points: bool = false
+# заменить запомненное направление на схему:
+# сравнить угол между направлениями. Если угол мал -> взять среднее
 var remembered_firing_direction_index: int = 0
+@export var is_navigation_enabled: bool = true
+# keep the reference so the ships add themselves to the navigator upon creation
+static var navigator: Navigator = null
+var is_player_controlled: bool = false
 
 func _init() -> void:
 	return
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# if navigator doesn't exist, create it
+	if(navigator==null):
+		var new_navigator = Navigator.new()
+		navigator = new_navigator
+	
+	navigator.add_ship(self)
+	
 	angular_velocity = angular_velocity * 2 * PI / 180
 	current_velocity = base_velocity
 	movement_direction = Vector2.from_angle(self.global_rotation)
-	circle_radius = 2 * PI * base_velocity / angular_velocity
 	# prepare firing directions
 	_update_firing_directions(self.global_rotation)
 	return
@@ -46,9 +60,6 @@ func _update_firing_directions(angle: float) -> void:
 func update_next_position(delta: float) -> void:
 	next_position = global_position + movement_direction * delta
 	#next_position = global_position + (target_direction + movement_direction) / 2 * delta
-
-func update_target_direction(target_position: Vector2) -> void:
-	target_direction = (target_position - self.global_position).normalized()
 
 # to move our ship we need time and target_direction
 # we update our movement_direction based on target_direction
@@ -103,4 +114,6 @@ func show_target_direction(target_direction: Vector2) -> void:
 	target_direction_line.add_point(global_position + target_direction * 100)
 	return
 	
-	
+func navigate(repulsion_vector: Vector2) -> void:
+	printerr("NAVIGATION NOT OVERRIDDEN")
+	return

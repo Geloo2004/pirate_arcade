@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("arcadePirates")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+04b33729b0fb1b652e99023e35f0f5dbe81e1f2e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af754c4134e4b722aea2f101855513d51349ebfa")]
 [assembly: System.Reflection.AssemblyProductAttribute("arcadePirates")]
 [assembly: System.Reflection.AssemblyTitleAttribute("arcadePirates")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

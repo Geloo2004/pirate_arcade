@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="arcadePirates"
-run/main_scene="uid://baplev84f7jrv"
+run/main_scene="uid://c3mfu2yeh1rx0"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
 
 [dotnet]
 
